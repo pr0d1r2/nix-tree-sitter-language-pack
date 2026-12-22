@@ -39,6 +39,27 @@ trusted-substituters = https://pr0d1r2.cachix.org
 trusted-public-keys = pr0d1r2.cachix.org-1:NfWjbhgAj41byXhCKiaE+av3Vnphm1fTezHXEGsiQIM=
 ```
 
+## Architecture
+
+```mermaid
+flowchart LR
+    pypi[PyPI cp310-abi3 wheel] -->|fetchurl, per-system hash| pkg[tree-sitter-language-pack.nix]
+    ts[tree-sitter from nixpkgs] --> pkg
+    pkg --> flake[flake.nix packages.default]
+    flake --> consumer[Consumer flake input]
+    cachix[(pr0d1r2.cachix.org)] -.->|pre-built binaries| consumer
+```
+
+## Development architecture
+
+```mermaid
+flowchart LR
+    dev[nix develop] --> shell[devShell: package + linters]
+    shell --> hooks[lefthook pre-commit / pre-push]
+    ci[GitHub Actions CI] -->|nix build| push[cachix push]
+    push --> cachix[(pr0d1r2.cachix.org)]
+```
+
 ## License
 
 MIT
