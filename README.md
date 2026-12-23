@@ -6,7 +6,7 @@
 > what it may not, and what to check before trusting anything in this tree.
 <!-- hallucinogen:autonomy-disclaimer end -->
 
-[![CI](https://github.com/pr0d1r2/nix-tree-sitter-language-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/pr0d1r2/nix-tree-sitter-language-pack/actions/workflows/ci.yml)
+[![CI](https://github.com/pr0d1r2/nix-tree-sitter-language-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/pr0d1r2/nix-tree-sitter-language-pack/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![NixOS 26.05](https://img.shields.io/badge/NixOS-26.05-blue.svg?logo=nixos)](https://nixos.org)
 
 Nix package for [tree-sitter-language-pack](https://github.com/kreuzberg-dev/tree-sitter-language-pack) — pre-compiled tree-sitter grammars for 305 programming languages. Pre-built binaries served via [cachix](https://pr0d1r2.cachix.org).
 
